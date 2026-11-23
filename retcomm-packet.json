@@ -1,0 +1,98 @@
+{
+  "format_version": 1,
+  "id": "castlevania-chronicles-psx",
+  "name": "Castlevania Chronicles",
+  "kind": "recomp",
+  "platform": "psx",
+  "source_repo": "castlevania-chronicles-recomp",
+  "rom_identity": {
+    "crc32": [
+      "d4f5d6a1"
+    ],
+    "md5": [
+      "242a8ba6c3231089b59e9504a58b645f"
+    ],
+    "sha1": [
+      "fd648f98ffc11c6a4778360813ecceb475789c14"
+    ],
+    "disc_serials": [
+      "SLUS-01384"
+    ],
+    "sizes": [
+      528313296
+    ],
+    "filenames": [
+      "Castlevania Chronicles (USA).cue",
+      "Castlevania Chronicles (USA).bin"
+    ],
+    "track_counts": [
+      1
+    ],
+    "disc_fps": [
+      "fcd947ab6bffb69e9b8cafcfd21da4d598c45b5eb6448c51fcb2e8e07a4a5aa1"
+    ],
+    "require_cue": true
+  },
+  "rom_extensions": [
+    ".cue",
+    ".bin",
+    ".chd"
+  ],
+  "bios_identity": {
+    "required": true,
+    "name": "SCPH1001.BIN",
+    "profile": "SCPH1001",
+    "crc32": [
+      "37157331"
+    ],
+    "md5": [
+      "924e392ed05558ffdb115408c263dccf"
+    ],
+    "sha1": [
+      "10155d8d6e6e832d6ea66db9bc098321fb5e8ebf"
+    ],
+    "sha256": [
+      "71af94d1e47a68c11e8fdb9f8368040601514a42a5a399cda48c7d3bff1e99d3"
+    ],
+    "sizes": [
+      524288
+    ],
+    "filenames": [
+      "SCPH1001.BIN"
+    ]
+  },
+  "release": {
+    "github": "alexbeavs-ps1-ports/castlevania-chronicles-recomp",
+    "allow_prerelease": false,
+    "asset_glob": {
+      "windows-x64": "castlevania-chronicles-*-windows-x64.zip",
+      "linux-x64": "castlevania-chronicles-*-linux-x64.zip",
+      "macos-arm64": "castlevania-chronicles-*-macos-arm64.zip",
+      "macos-x64": "castlevania-chronicles-*-macos-x64.zip"
+    }
+  },
+  "launch": {
+    "windows": "castlevania_chronicles.exe",
+    "linux": "castlevania_chronicles",
+    "macos": "castlevania_chronicles"
+  },
+  "build": {
+    "source": {
+      "github": "alexbeavs-ps1-ports/castlevania-chronicles-recomp",
+      "ref": ""
+    },
+    "toolchain": {
+      "id": "cmake-clang-v1",
+      "min_version": "1.0.14"
+    },
+    "generate": {
+      "engine": "psxrecomp",
+      "config": "game.toml"
+    },
+    "cmake": {
+      "build_dir": "build",
+      "target": "psx-runtime",
+      "config": "Release"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Castlevania Chronicles"
+id = "SLUS-01384"
+players = 1
+exe = "disc/SLUS_013.84"
+disc = "disc/Castlevania Chronicles (USA).cue"
+discs = ["disc/Castlevania Chronicles (USA).cue"]
+disc_serials = ["SLUS-01384"]
+load_address = "0x80010000"
+entry_pc = "0x8003A810"
+text_size = "0x00049800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Castlevania Chronicles (USA).bin"
+cue_name = "Castlevania Chronicles (USA).cue"
+boot_exe = "SLUS_013.84"
+known_sizes = [528313296]
+known_md5 = [
+  "242a8ba6c3231089b59e9504a58b645f",
+]
+known_sha1 = [
+  "fd648f98ffc11c6a4778360813ecceb475789c14",
+]
+known_crc32 = [
+  "d4f5d6a1",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH1001.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Castlevania Chronicles Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "fcd947ab6bffb69e9b8cafcfd21da4d598c45b5eb6448c51fcb2e8e07a4a5aa1"
